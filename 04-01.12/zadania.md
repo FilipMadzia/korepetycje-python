@@ -23,8 +23,8 @@ print(k1.opis())
 Stwórz klasę `KontoBankowe`.
 1. Konstruktor przyjmuje `wlasciciel` (napis) oraz opcjonalny parametr `saldo` (domyślnie `0.0`).
 2. Dodaj metodę `wplac(kwota)` – zwiększa saldo, ale tylko jeśli `kwota > 0`. W przeciwnym razie wypisuje komunikat o błędzie.
-3. Dodaj metodę `wyplac(kwota)` – zmniejsza saldo, jeśli `kwota > 0` oraz na koncie jest wystarczająca ilość środków (`kwota <= saldo`). W przeciwnym razie wypisuje odpowiedni komunikat (np. `"Brak wystarczających środków"`).
-4. Zaimplementuj metodę specjalną `__str__`, aby wywołanie `print(konto)` wyświetlało: `Konto użytkownika [wlasciciel] | Saldo: [saldo] PLN`.
+3. Dodaj metodę `wyplac(kwota)` – zmniejsza saldo, jeśli `kwota > 0` oraz na koncie jest wystarczająca ilość środków (`kwota <= saldo`). W przeciwnym razie wypisuje odpowiedni komunikat (`"Kwota musi być dodatnia"`, `"Brak wystarczających środków"`).
+4. Dodaj metodę `pokaz_saldo()` wyświetlającą aktualne saldo
 
 ---
 
@@ -62,6 +62,6 @@ print(p1.nazwa, Produkt.oblicz_brutto(p1.cena_netto))
 Stwórz klasę `Termostat`, która pilnuje bezpiecznej temperatury w pomieszczeniu.
 1. W konstruktorze `__init__` zapisz temperaturę początkową w prywatnym atrybucie `self._temperatura` (domyślnie `20.0`).
 2. Utwórz właściwość `@property` o nazwie `temperatura`, która zwraca wartość `self._temperatura`.
-3. Utwórz setter `@temperatura.setter`, który pozwala zmienić wartość, ale **tylko w zakresie od `10.0` do `30.0` stopni**. Jeśli użytkownik spróbuje ustawić wartość spoza tego przedziału (np. `t.temperatura = 45`), program powinien zgłosić wyjątek `ValueError("Temperatura musi być w zakresie 10–30°C")`.
+3. Utwórz setter `@temperatura.setter`, który pozwala zmienić wartość, ale **tylko w zakresie od `10.0` do `30.0` stopni**. Jeśli użytkownik spróbuje ustawić wartość spoza tego przedziału (np. `t.temperatura = 45`), program powinien wyświetlić błąd (np. `Temperatura poza zaresem`)
 4. Dodaj dodatkową właściwość `@property` tylko do odczytu o nazwie `temperatura_fahrenheit`, która przelicza stopnie Celsjusza na Fahrenheita według wzoru:  
    $$F = C \cdot 1.8 + 32$$
