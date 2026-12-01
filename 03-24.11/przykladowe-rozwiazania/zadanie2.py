@@ -1,10 +1,10 @@
 pesel = input("Podaj nr PESEL: ")
 pesel = pesel.strip()
 
-data = pesel[:6]
+data = pesel[0:6]
 plec = pesel[9]
 
-rok = int(data[:2])
+rok = int(data[0:2])
 miesiac = int(data[2:4])
 dzien = int(data[4:6])
 
